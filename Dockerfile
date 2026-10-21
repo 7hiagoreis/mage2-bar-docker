@@ -1,6 +1,6 @@
 # ||| Inicio ||| 
 
-FROM php:8.2-fpm
+FROM php:8.2.35-fpm
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TERM=xterm-256color
