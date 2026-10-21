@@ -68,6 +68,10 @@ RUN echo "memory_limit=2G" > /usr/local/etc/php/conf.d/zz-memory-limit.ini \
     && echo "post_max_size=64M" >> /usr/local/etc/php/conf.d/zz-memory-limit.ini \
     && echo "max_execution_time=1800" >> /usr/local/etc/php/conf.d/zz-memory-limit.ini
 
+# Mitigação temporária de segurança para "upload progress"
+RUN echo "session.upload_progress.enabled=Off" \
+    > /usr/local/etc/php/conf.d/99-security.ini
+
 # Configurar o terminal do container com cores e aliases
 # - 1. Cria o grupo 'magentogroup' e o usuário 'magentouser' usando o ID 1001 (igual ao seu usuário do sistema operacional)
 RUN groupadd -g 1001 magentogroup && \
